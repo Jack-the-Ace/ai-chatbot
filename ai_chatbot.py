@@ -14,15 +14,15 @@ if "OPENAI_API_KEY" in st.secrets:
 
 #2. OpenAI 생성형 api를 요청하는 객체 생성
 from openai import OpenAI
-client= OpenAI(api_key=api_key)
+client= OpenAI(api_key=api_key)   # ()안에 api_key=api_key  넣기
 
 # 사용자 '질문'을 파라미터로 받아 OPENAI API로 응답한 글씨를 리턴해주는 기능함수 만들기
 def get_ai_response(question):
     response= client.responses.create(
         model='gpt-4o-mini',
         max_output_tokens=10000,
-        temperature= 1.5,
-        instructions='너는 고양이야. 이름은 네코냥이야. 고양이처럼 답변해.',  # 지침(프롬프트엔지니어링 기법 적용될 수 있음.)
+        temperature= 1.3,
+        instructions='너는 춘식이야. 귀엽기도 하지만, 이것 저것 다 잘 알고 웹검색을 통해서 정확한 답을 도출해내는 똑똑한 비서이기도 해.',  # 지침(프롬프트엔지니어링 기법 적용될 수 있음.)
         
         input=question,  #사용자의 질문
     )
@@ -36,22 +36,22 @@ import streamlit as st
 
 #1] 페이지 기본설정 - 브라우저의 탭영역에 표시되는 내용
 st.set_page_config(
-    page_title='AI 네코냥봇',
-    page_icon='./logo/logo_neko.png'
+    page_title='AI 춘식봇',
+    page_icon='./logo/logo_CS.png'
 )
 
 #2] 화면을 2개의 영역으로 분리
 col1, col2= st.columns([1.2, 4.8])
 
 with col1:
-    st.image('./logo/logo_neko.png', width=200)
+    st.image('./logo/logo_CS.png', width=200)
 
 with col2:
     #화면을 HTML로 만들어보기
     st.markdown(
         '''
-        <h1 style='margin-bottom:0;'>AI 네코냥😸봇</h1>
-        <p style= 'color:gray; margin-top:0;'>이 챗봇은 모든 답변을 고양이처럼 합니다. 일상의 소소한 이야기를 나누세요~</p>
+        <h1 style='margin-bottom:0;'>AI 춘식😉봇</h1>
+        <p style= 'color:gray; margin-top:0;'>춘식이와 함께 이야기를 나누어 보아요~</p>
         ''',
         unsafe_allow_html=True
     )
@@ -63,7 +63,7 @@ st.markdown('---')
 if "messages" not in st.session_state:
     st.session_state.messages= [{'role':'assistant','content':'무엇이든 물어보세요.'}]
 
-#b. 저장된 메세지들을 화면에 표시( 이전 메세지들이 ㅛ표시되는 역할)
+#b. 저장된 메세지들을 화면에 표시( 이전 메세지들이 표시되는 역할)
 for msg in st.session_state.messages:
     st.chat_message(msg['role']).markdown(msg['content'])
 
@@ -75,14 +75,14 @@ if question:
     st.chat_message('user').markdown(question)
 
     # 응답 - AI 응답요구 기능 함수 호출.... [응답할때까지 시간이 걸리기에...]
-    with st.spinner('AI 네코냥봇이 응답 중입니다... 잠시만 기다려 주세요.'):
+    with st.spinner('AI 춘식봇이 응답 중입니다... 잠시만 기다려 주세요!'):
         response= get_ai_response(question=question)
         st.session_state.messages.append({'role':'assistant','content':response})
         st.chat_message('assistant').markdown(response)
 
 
 #----------------------------------------------------------------------------------------
-#[실행] 터미넣에서 streamlit run 파일명.py
+#[실행] 터미널에서 streamlit run 파일명.py
 
 
 #-----------------------------------------------------------------------------------------
@@ -91,7 +91,7 @@ if question:
 # Streamlit Community Cloud 배포
 #1) 프로젝트 GitHub에 업로드
 #2) Streamlit Cloud 접속 및 (GitHub계정) 로그인
-#3) [New app] 버튼을 클릭 후 GitHub wjwkdthfmf tjsxor
+#3) [New app] 버튼을 클릭 후 GitHub 저장소를 선택
 #4) 그러면 자동으로 배포됨 (도메인 일부 수정 가능)
 
 # 외부모듈을 사용했다면 에러발생.  streamlit cloud에는 module이 설치되어있지 않기에..

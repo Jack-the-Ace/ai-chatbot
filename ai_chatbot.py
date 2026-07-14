@@ -4,12 +4,17 @@
 # pip install dotenv
 
 #1. 환경변수 .env 파일의 openai api key 값을 읽어오는 모듈 사용
-from dotenv import load_dotenv
-load_dotenv()
+# from dotenv import load_dotenv
+# load_dotenv()
+
+#1. api key 읽어오기 - streamlit cloud의 secret에 저장한 변수
+import streamlit as st
+if "OPENAI_API_KEY" in st.secrets:
+    api_key= st.secrets['OPENAI_API_KEY']
 
 #2. OpenAI 생성형 api를 요청하는 객체 생성
 from openai import OpenAI
-client= OpenAI()
+client= OpenAI(api_key=api_key)
 
 # 사용자 '질문'을 파라미터로 받아 OPENAI API로 응답한 글씨를 리턴해주는 기능함수 만들기
 def get_ai_response(question):
@@ -80,7 +85,7 @@ if question:
 #[실행] 터미넣에서 streamlit run 파일명.py
 
 
-#---
+#-----------------------------------------------------------------------------------------
 # [배포] 스트림릿으로 만든 웹앱을 배포 [streamlit은 기본적으로 html/css/js 로 변환해주는 기능은 없음]
 
 # Streamlit Community Cloud 배포
@@ -88,6 +93,17 @@ if question:
 #2) Streamlit Cloud 접속 및 (GitHub계정) 로그인
 #3) [New app] 버튼을 클릭 후 GitHub wjwkdthfmf tjsxor
 #4) 그러면 자동으로 배포됨 (도메인 일부 수정 가능)
+
+# 외부모듈을 사용했다면 에러발생.  streamlit cloud에는 module이 설치되어있지 않기에..
+# 직접 설치는 안되고.. 특정 이름의 문서를 주면 이를 기반으로 자동 설치됨
+# 파이썬의 모듈목록을 저장해놓은 문서 requirements.txt 를 만들고 안에 설치할 모듈 목록 등록
+# github에 push...
+
+# 외부 api key를 사용한다면 역시 에러가 또 발생..
+# .env 파일은 업로드 하면 안되는 비밀파일이기에...
+
+# streamlit cloud에서 배포된 프로젝트마다 사용한 인증키나 비밀번호 같은 정보들을
+# 설정해놓을 수 있는 기능이 제공됨.
 
 
 
